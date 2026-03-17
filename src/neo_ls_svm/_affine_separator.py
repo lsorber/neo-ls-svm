@@ -172,7 +172,7 @@ class AffineSeparator(AffineNormalizer):
             # and the edge of its complement.
             s, V = _faster_svd(X_bin_i_edge - X_not_bin_i_edge)
             rank = np.sum(s > self.rank_threshold * s[0])
-            A_bins.append(V[:, :rank])  # TODO: Should these be weighted by the singular values?
+            A_bins.append(V[:, :max(1, rank)])  # TODO: Should these be weighted by the singular values?
         self.A_ = np.hstack(A_bins)
         # Scale A optimally to improve performance for Gaussian kernel-based models.
         inter_bin_distance, intra_bin_distance = 0.0, 0.0
